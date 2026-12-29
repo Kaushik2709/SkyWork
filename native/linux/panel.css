@@ -1,0 +1,65 @@
+window.companion, window.marker { background-color: transparent; }
+#panel {
+  background-image: linear-gradient(115deg, #20283c, #131626 58%, #1e2034);
+  border: 1px solid #48516b;
+  border-radius: 26px;
+  padding: 5px 10px 6px 5px;
+  color: #f6f7ff;
+}
+#panel.compact { padding: 2px; border-radius: 28px; }
+#panel button {
+  background: transparent;
+  color: #c7cde5;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  min-height: 28px;
+  min-width: 28px;
+  padding: 0;
+  outline-style: none;
+  transition: none;
+}
+#panel button:hover { background: #343d58; color: white; }
+#panel button:focus { border-color: #81e7ed; }
+#panel #orb { border-radius: 25px; }
+#panel #go { background: #90f2e3; color: #142032; }
+#panel #go:hover { background: #c0fff6; }
+#panel #go.busy { background: #ffb6b1; }
+#panel #go:focus { border-color: white; box-shadow: 0 0 0 2px #658eae; }
+#panel entry {
+  background: transparent;
+  border: none;
+  color: white;
+  caret-color: #92f7e7;
+  box-shadow: none;
+  padding: 0 4px;
+  font-size: 15px;
+  min-height: 34px;
+}
+#panel entry:focus { box-shadow: inset 0 -1px #596780; }
+#panel entry selection { background: #446294; color: white; }
+#panel #status { color: #a1e7e4; font-size: 12px; padding-left: 6px; }
+#panel #status.error { color: #ffc0aa; }
+#panel #grip { color: #97a0be; font-size: 18px; }
+#panel button.preset { background: #292f47; padding: 0 11px; min-height: 25px; font-size: 12px; }
+#panel button.preset:hover { background: #414c6a; }
+#panel #preview { background: #0c1020; border: 1px solid #363e58; border-radius: 17px; }
+#panel #prompt { color: #b7c2dc; padding-left: 9px; font-size: 15px; }
+#panel button.recording { background: #ffb6b1; color: #142032; }
+#panel button.unload { background: #292f47; padding: 0 7px; min-height: 24px; min-width: 30px; font-size: 11px; }
+#panel button.unload:hover { background: #414c6a; }
+#panel #voice { color: #a1e7e4; padding-left: 12px; font-size: 13px; }
+#panel #dc-bar { padding: 2px 4px 2px 8px; }
+#panel #dc-status { color: #c7cde5; font-size: 11px; padding-left: 6px; padding-right: 4px; }
+#panel #dc-status.active { color: #90f2e3; }
+#panel #dc-status.error { color: #ffc0aa; }
+#panel button.dc-approve { background: #90f2e3; color: #142032; }
+#panel button.dc-approve:hover { background: #c0fff6; }
+#panel button.dc-approve:disabled { background: #292f47; color: #6e7791; }
+#panel button.dc-stop { background: #4a2a32; color: #ffc0aa; }
+#panel button.dc-stop:hover { background: #6b3844; color: white; }
+#panel button.dc-stop:disabled { background: transparent; color: #59627a; }
+#panel #dc-bar combobox button { background: #292f47; padding: 0 6px; min-height: 25px; font-size: 11px; color: #c7cde5; }
+#panel #dc-bar combobox button:hover { background: #414c6a; }

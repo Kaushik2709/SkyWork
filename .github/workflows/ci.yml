@@ -1,0 +1,53 @@
+name: Shared Rust checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Resolve pinned Rust toolchain
+        run: rustup show active-toolchain
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Lint all targets
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Run unit tests
+        run: cargo test --workspace --locked
+      - name: Exercise the editor scenario
+        run: cargo run --locked -p simulator
+      - name: Build release binaries
+        run: cargo build --workspace --release --locked
+
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install offline Linux vision dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil python3-gi python3-gst-1.0 gir1.2-gst-plugins-base-1.0 tesseract-ocr-eng tesseract-ocr fonts-dejavu-core libseccomp2 python3-cairo gir1.2-gtk-3.0 gir1.2-atspi-2.0 gir1.2-secret-1 gstreamer1.0-pipewire gstreamer1.0-plugins-base
+      - name: Build native guide coordinator
+        run: cargo build --release --locked -p guide-coordinator
+      - name: Verify guide dependencies
+        run: /usr/bin/python3 native/linux/check_dependencies.py
+      - name: Test local guidance and animation timing
+        run: /usr/bin/python3 -m unittest discover -s apps/companion
+      - name: Test synthetic Linux capture and offline text recognition
+        run: /usr/bin/python3 -m unittest discover -s native/linux

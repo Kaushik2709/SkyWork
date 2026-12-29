@@ -1,0 +1,7 @@
+{
+  "uuid": "observer@desktop-assistant.local",
+  "name": "Desktop Assistant Window Observer",
+  "description": "Allow a cooperating application to check its own focused Wayland window for ten seconds. Read-only.",
+  "shell-version": ["50"],
+  "version": 1
+}
